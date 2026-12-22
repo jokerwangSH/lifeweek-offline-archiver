@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>三联周刊离线归档工作台</title>
+  <link rel="stylesheet" href="exporter.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="图标" class="logo" />
+        <div>
+          <h1>三联周刊离线归档工作台</h1>
+          <p class="subtitle">纯本地运行 · 仅归档个人已订阅网页可见内容 · 零数据上传</p>
+        </div>
+      </div>
+      <div class="input-bar">
+        <input
+          id="target-input"
+          type="text"
+          placeholder="期号 ID 或 /magazine/<ID>、/article/<ID>"
+          autocomplete="off"
+        />
+        <button id="load-btn" class="secondary" type="button">读取期号</button>
+      </div>
+    </header>
+
+    <section class="issue-card" id="issue-card" hidden>
+      <div class="cover-box">
+        <img id="issue-cover" alt="当期封面" hidden />
+        <div id="cover-placeholder" class="cover-placeholder">暂无封面</div>
+      </div>
+      <div class="issue-info">
+        <div class="badge-row">
+          <span class="pill" id="issue-num-pill"></span>
+          <span class="pill subtle" id="issue-total-pill"></span>
+          <span class="pill subtle" id="issue-date-pill"></span>
+          <span class="pill" id="sub-pill"></span>
+        </div>
+        <h2 id="issue-title"></h2>
+        <p id="issue-subtitle" class="issue-sub"></p>
+        <p id="seed-info" class="seed-info"></p>
+        <p class="filename-preview">建议文件名：<code id="filename-preview"></code></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="controls-grid">
+        <label class="check-item">
+          <input type="checkbox" id="opt-images" checked />
+          <span>内嵌封面与正文配图</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="opt-save-as" checked />
+          <span>下载前弹出保存路径选择框</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="opt-unlocked-only" />
+          <span>仅包含已解锁全文篇目</span>
+        </label>
+        <label class="select-item">
+          <span>礼貌限速</span>
+          <select id="opt-rate">
+            <option value="standard" selected>标准 0.8 ~ 1.3s（推荐）</option>
+            <option value="conservative">保守 1.5 ~ 2.5s</option>
+            <option value="fast">较快 0.4 ~ 0.8s</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button id="export-btn" class="primary" type="button" disabled>开始导出整期 EPUB</button>
+        <button id="stop-btn" class="danger" type="button" disabled>停止</button>
+        <button id="resave-btn" class="secondary" type="button" disabled>重新保存 EPUB</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span id="progress-stage">等待读取期号……</span>
+          <span id="progress-count">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <div class="panel-title">
+          <span>已抓取文章清单</span>
+          <span id="article-stats" class="muted">0 篇</span>
+        </div>
+        <div id="article-list" class="article-list">
+          <div class="empty">开始导出后，这里会按原杂志顺序显示栏目与篇目。</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>运行日志</span>
+          <button id="clear-log-btn" class="text-btn" type="button">清空</button>
+        </div>
+        <div id="log-box" class="log-box"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="exporter.js"></script>
+</body>
+</html>

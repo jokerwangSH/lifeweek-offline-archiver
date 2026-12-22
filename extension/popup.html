@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>三联周刊离线归档助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="brand">
+    <img src="icons/icon48.png" alt="图标" class="logo" />
+    <div>
+      <h1>三联周刊离线归档助手</h1>
+      <p class="sub">Unofficial · 纯本地运行</p>
+    </div>
+  </header>
+
+  <section class="card" id="detect-card">
+    <div class="label">当前标签页识别</div>
+    <div class="status" id="detect-status">正在检测当前标签页……</div>
+  </section>
+
+  <section class="card">
+    <label class="label" for="manual-input">期号 ID 或三联网页链接</label>
+    <input
+      id="manual-input"
+      type="text"
+      placeholder="例如 5315 或 https://www.lifeweek.com.cn/magazine/5315"
+      autocomplete="off"
+    />
+    <p class="hint" id="warn-hint" hidden></p>
+    <button id="open-btn" class="primary" type="button">打开导出工作台</button>
+  </section>
+
+  <footer class="foot">
+    仅限个人已订阅网页可见内容离线归档，不绕过付费限制，不上传任何数据。
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

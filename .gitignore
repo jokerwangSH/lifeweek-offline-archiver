@@ -1,0 +1,19 @@
+# 构建与发布产物
+dist/
+*.epub
+*.zip
+*.crx
+*.pem
+
+# 依赖与编辑器缓存
+node_modules/
+.vscode/
+.idea/
+
+# 系统临时文件与环境变量
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*

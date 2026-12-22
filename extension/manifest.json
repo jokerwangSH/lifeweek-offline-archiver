@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "三联周刊离线归档助手 (Unofficial)",
+  "version": "0.3.1",
+  "description": "为已订阅用户将《三联生活周刊》网页端当期文章打包为标准 EPUB 离线归档。纯本地运行，零数据上传。",
+  "permissions": [
+    "activeTab",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*.lifeweek.com.cn/*",
+    "http://*.lifeweek.com.cn/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "三联周刊离线归档助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.lifeweek.com.cn/*"
+      ],
+      "js": [
+        "content/page-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
